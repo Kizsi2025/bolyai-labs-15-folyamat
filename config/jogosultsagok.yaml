@@ -1,0 +1,5 @@
+# Ki milyen eszközt kap? A legkisebb jogosultság elve: mindenki csak azt, ami a szerepéhez kell.
+kutato: [tudastar_kereses, wiki_kereses]
+tervezo: [fajl_olvas]
+programozo: [fajl_olvas, fajl_ir]
+tesztelo: [fajl_olvas, fajl_ir, szamol]

@@ -1,0 +1,37 @@
+# A feladatok sorrendben. A {feladat} helyére a csapat.py parancssori argumentuma kerül.
+
+kutatas:
+  description: >
+    Feladat: {feladat}
+    Keresd meg a tudástárban az ehhez szükséges összes szabályt és számot (árak, ingyenes keret,
+    kedvezmények, kerekítés). Mindegyiknél add meg a forrásfájlt.
+  expected_output: >
+    Felsorolás: minden sor egy tény a forrásfájl nevével zárójelben; a végén a hiányzó információk listája.
+  agent: kutato
+
+terv:
+  description: >
+    A kutatás tényeiből írj specifikációt a feladathoz ({feladat}): függvénynév, paraméterek típussal,
+    visszatérési érték, a számítás lépései sorrendben, és legalább öt tesztpélda (bemenet → várt eredmény).
+  expected_output: >
+    Markdown-specifikáció a függvény aláírásával, a lépésekkel és egy tesztpélda-táblázattal.
+  agent: tervezo
+  context: [kutatas]
+
+kod:
+  description: >
+    Valósítsd meg a specifikációt egyetlen Python-függvényként, típusjelölésekkel és docstringgel.
+    Mentsd a fajl_ir eszközzel a kimenet mappába dij.py néven.
+  expected_output: >
+    A dij.py teljes tartalma és a mentés visszaigazolása.
+  agent: programozo
+  context: [terv]
+
+teszt:
+  description: >
+    A specifikáció tesztpéldáiból és legalább két szélső esetből írj pytest-teszteket a dij.py-hoz.
+    Mentsd a fajl_ir eszközzel a kimenet mappába test_dij.py néven.
+  expected_output: >
+    A test_dij.py teljes tartalma, a mentés visszaigazolása és egy rövid jelentés a gyanús pontokról.
+  agent: tesztelo
+  context: [terv, kod]
